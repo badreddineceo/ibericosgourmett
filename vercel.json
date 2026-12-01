@@ -2,13 +2,7 @@
   "version": 2,
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/images/:path*", "destination": "/public/images/:path*" },
-    { "source": "/css/:path*",    "destination": "/css/:path*" },
-    { "source": "/js/:path*",     "destination": "/js/:path*" },
-    { "source": "/privacidad",    "destination": "/privacidad.html" },
-    { "source": "/aviso-legal",   "destination": "/aviso-legal.html" },
-    { "source": "/terminos",      "destination": "/terminos.html" },
-    { "source": "/cookies",       "destination": "/cookies.html" }
+    { "source": "/images/:path*", "destination": "/public/images/:path*" }
   ],
   "headers": [
     {

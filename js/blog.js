@@ -64,6 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (searchInput) {
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam) {
+        searchInput.value = qParam;
+        applyFilters();
+      }
       searchInput.addEventListener('input', applyFilters);
     }
   }
