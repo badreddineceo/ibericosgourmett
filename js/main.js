@@ -62,11 +62,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobilePrice) mobilePrice.textContent = current.price;
   }
 
-  // Preseleccionar pack si viene desde el blog o un enlace con ?pack=pack-5 / ?pack=pack-10
+  // Preseleccionar pack si viene desde el blog con hash (#pack-5 / #pack-10) o ?pack=
   const urlParams = new URLSearchParams(window.location.search);
-  const packFromUrl = urlParams.get('pack');
+  const hashPack = window.location.hash.replace('#', '');
+  const packFromUrl = urlParams.get('pack') || ((hashPack === 'pack-5' || hashPack === 'pack-10') ? hashPack : null);
   if (packFromUrl && packs[packFromUrl]) {
     updatePackSelection(packFromUrl);
+    if (hashPack === 'pack-5' || hashPack === 'pack-10') {
+      setTimeout(() => {
+        document.getElementById('formulario-pedido')?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
   } else {
     updatePackSelection(selectedPack);
   }

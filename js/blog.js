@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
           recPackEl.innerHTML = 'Te recomendamos el <strong>Pack Degustación (5 Sobres · 30€)</strong>: cubres tu reunión y los sobres que sobren aguantan 6 meses en nevera.';
         }
         if (recCtaEl) {
-          recCtaEl.href = '/?pack=pack-5#formulario-pedido';
+          recCtaEl.href = '/#pack-5';
           recCtaEl.textContent = 'Pedir Pack 5 Sobres (30€ Contrarrembolso) →';
         }
       } else {
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
           recPackEl.innerHTML = 'Te recomendamos el <strong>Pack Gourmet Familiar (10 Sobres · 58€)</strong>: 1 Kg neto cortado a cuchillo, te ahorras 2€ y aseguras que nadie se quede sin repetir.';
         }
         if (recCtaEl) {
-          recCtaEl.href = '/?pack=pack-10#formulario-pedido';
+          recCtaEl.href = '/#pack-10';
           recCtaEl.textContent = 'Pedir Pack 10 Sobres (58€ Contrarrembolso) →';
         }
       }
