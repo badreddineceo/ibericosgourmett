@@ -117,7 +117,7 @@
   <!-- Tipografía Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -151,6 +151,7 @@
       }
     }
   </script>
+  <link rel="preload" as="image" href="/images/jamon-hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-[#FAF9F6] text-stone-900 antialiased font-sans selection:bg-wine-700 selection:text-white pb-20 md:pb-0">
@@ -277,7 +278,7 @@
 
               <!-- Product Image -->
                <div class="relative my-2 sm:my-3 py-4 sm:py-6 bg-stone-950/70 rounded-xl border border-white/5 flex flex-col items-center justify-center text-center px-4">
-                 <img src="/images/jamon-hero.jpg" alt="Sobre 100g de Jamón de Cebo de Campo 75% Ibérico de Guijuelo cortado a cuchillo" class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-2xl object-cover rounded-xl border border-white/10">
+                 <img src="/images/jamon-hero.jpg" width="1024" height="764" fetchpriority="high" decoding="async" alt="Sobre 100g de Jamón de Cebo de Campo 75% Ibérico de Guijuelo cortado a cuchillo" class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-2xl object-cover rounded-xl border border-white/10">
                  <div class="mt-3 text-center">
                    <span class="inline-block bg-wine-900/90 text-gold-300 font-bold text-[11px] sm:text-xs px-3 py-0.5 rounded-full border border-gold-500/30">
                      Sobre 100g al Vacío
@@ -429,11 +430,11 @@
       </div>
       <div class="grid sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
         <figure class="bg-[#FAF9F6] rounded-2xl border border-stone-200 overflow-hidden">
-          <img src="/images/jamon-hero.jpg" alt="Sobre de jamón de cebo de campo 75% ibérico con precinto verde" loading="lazy" class="w-full h-72 sm:h-80 object-cover">
+          <img src="/images/jamon-hero.jpg" width="1024" height="764" alt="Sobre de jamón de cebo de campo 75% ibérico con precinto verde" loading="lazy" class="w-full h-72 sm:h-80 object-cover">
           <figcaption class="p-4 text-xs sm:text-sm text-stone-700"><strong class="text-stone-900">Precinto verde:</strong> cebo de campo 75% ibérico, cortado a cuchillo loncha a loncha.</figcaption>
         </figure>
         <figure class="bg-[#FAF9F6] rounded-2xl border border-stone-200 overflow-hidden">
-          <img src="/images/sobre-jamon.jpg" alt="Sobre de 100 g de jamón ibérico envasado al vacío tal como se entrega" loading="lazy" class="w-full h-72 sm:h-80 object-cover">
+          <img src="/images/sobre-jamon.jpg" width="1024" height="682" alt="Sobre de 100 g de jamón ibérico envasado al vacío tal como se entrega" loading="lazy" class="w-full h-72 sm:h-80 object-cover">
           <figcaption class="p-4 text-xs sm:text-sm text-stone-700"><strong class="text-stone-900">Sobre de 100 g al vacío:</strong> listo para abrir, atemperar 15 minutos y servir.</figcaption>
         </figure>
       </div>
