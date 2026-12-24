@@ -1,4 +1,4 @@
-// js/blog.js - Interactividad, barra de lectura, filtros y calculadoras del Blog Guijuelo Selección
+// js/blog.js - Interactividad, barra de lectura, filtros y calculadoras del Blog Ibéricos Gourmet
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Barra de progreso de lectura (en artículos)
