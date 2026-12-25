@@ -258,6 +258,39 @@ export default async function handler(req, res) {
       }
     }
 
+
+    // 3. Enviar también el pedido por Telegram (variables de entorno en Vercel, nunca en el código)
+    const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+    const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+    let telegramSent = false;
+    if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+      try {
+        const telegramText = [
+          `🚨 NUEVO PEDIDO #${orderRef}`,
+          `💶 A cobrar contrarrembolso: ${totalPagar}`,
+          `📦 ${packNombre}`,
+          '',
+          `👤 ${nombre}`,
+          `📞 ${telefono}`,
+          `🏠 ${calle}`,
+          `📍 ${codigoPostal} ${ciudad} (${provincia})`,
+          notas ? `📝 Notas: ${notas}` : null,
+          `🕒 ${fecha}`,
+          '',
+          `WhatsApp cliente: ${whatsappLink}`
+        ].filter(Boolean).join('\n');
+        const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: telegramText, disable_web_page_preview: true })
+        });
+        telegramSent = tgRes.ok;
+        if (!tgRes.ok) console.error('Error al enviar por Telegram:', tgRes.status);
+      } catch (err) {
+        console.error('Excepción al conectar con Telegram:', err);
+      }
+    }
+
     // Registrar en consola de Vercel (siempre visible en Vercel Logs para nunca perder un pedido)
     console.log('=== 🥓 NUEVO PEDIDO REGISTRADO ===', {
       orderRef,
@@ -267,7 +300,9 @@ export default async function handler(req, res) {
       total: totalPagar,
       notas,
       emailSent,
-      providerUsed
+      providerUsed,
+      telegramSent,
+      telegramSent
     });
 
     // Responder con éxito al frontend
@@ -279,7 +314,7 @@ export default async function handler(req, res) {
       pack: packNombre,
       emailSent,
       providerUsed,
-      warning: !emailSent ? 'Configura RESEND_API_KEY y NOTIFICATION_EMAIL en Vercel para recibir el correo en tu Gmail.' : undefined
+      warning: (!emailSent && !telegramSent) ? 'Configura en Vercel RESEND_API_KEY/NOTIFICATION_EMAIL o TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID para recibir los pedidos.' : undefined
     });
 
   } catch (error) {
