@@ -177,6 +177,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await response.json();
 
         if (response.ok && data.success) {
+          if (window.fbq) {
+            fbq('track', 'Purchase', {
+              value: currentPackData.rawPrice,
+              currency: 'EUR',
+              content_ids: [currentPackData.id],
+              content_type: 'product',
+              num_items: currentPackData.id === 'pack-10' ? 10 : 5
+            }, { eventID: String(data.orderId || payload.referencia) });
+          }
           showSuccessModal(payload, currentPackData, data.orderId || payload.referencia);
           orderForm.reset();
           updatePackSelection(selectedPack); // restaurar estado visual
