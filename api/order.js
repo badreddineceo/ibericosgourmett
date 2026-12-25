@@ -282,7 +282,8 @@ export default async function handler(req, res) {
         const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: telegramText, disable_web_page_preview: true })
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: telegramText, disable_web_page_preview: true }),
+          signal: AbortSignal.timeout(8000)
         });
         telegramSent = tgRes.ok;
         if (!tgRes.ok) console.error('Error al enviar por Telegram:', tgRes.status);
