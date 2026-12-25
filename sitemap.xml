@@ -193,4 +193,25 @@
     <priority>0.3</priority>
   </url>
 
+  <url>
+    <loc>https://ibericosgourmet.vercel.app/blog/ibericos-a-domicilio-gourmet</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://ibericosgourmet.vercel.app/images/jamon-hero.jpg</image:loc><image:title>Ibéricos a domicilio gourmet: jamón de Guijuelo cortado a cuchillo en tu casa</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ibericosgourmet.vercel.app/blog/ibericos-gourmet-jamon-iberico-gourmet</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://ibericosgourmet.vercel.app/images/jamon-hero.jpg</image:loc><image:title>Ibéricos gourmet: cómo elegir jamón ibérico gourmet sin pagar de más</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://ibericosgourmet.vercel.app/blog/guijuelo-gourmet</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://ibericosgourmet.vercel.app/images/jamon-hero.jpg</image:loc><image:title>Guijuelo gourmet: por qué el jamón de Guijuelo sabe distinto</image:title></image:image>
+  </url>
 </urlset>
