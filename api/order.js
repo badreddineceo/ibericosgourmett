@@ -302,7 +302,6 @@ export default async function handler(req, res) {
       notas,
       emailSent,
       providerUsed,
-      telegramSent,
       telegramSent
     });
 
@@ -315,6 +314,7 @@ export default async function handler(req, res) {
       pack: packNombre,
       emailSent,
       providerUsed,
+      telegramSent,
       warning: (!emailSent && !telegramSent) ? 'Configura en Vercel RESEND_API_KEY/NOTIFICATION_EMAIL o TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID para recibir los pedidos.' : undefined
     });
 
